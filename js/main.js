@@ -61,7 +61,7 @@ if (!calm) {
 
 /* ---------- The cloud of data blocks ---------- */
 {
-  const TOP = [255, 255, 255], LOW = [255, 194, 214], SHADE = [92, 88, 214], HOT = [255, 210, 31];
+  const TOP = [255, 255, 255], LOW = [178, 208, 216], SHADE = [38, 98, 116], HOT = [255, 129, 96];
   const cv = $('cloud'), g = cv.getContext('2d'), hero = $('top');
   const puffs = [[-9.5, 2.8, 0, 3.9], [-3.2, 7.2, -.5, 5.7], [4.6, 5.4, 0, 4.7], [10.4, 2.4, 0, 3.4], [0, 2.4, 1.6, 4.2], [-5, 2, 1.8, 3.7], [5.6, 2, 1.8, 3.6]];
   const solid = (x, y, z) => y >= 0 && puffs.some(p => (x - p[0]) ** 2 + (y - p[1]) ** 2 + (z - p[2]) ** 2 < p[3] ** 2);
@@ -85,7 +85,7 @@ if (!calm) {
       s = Math.min(w * .52 / 28, h * .62 / 17); cx = w * .7; cy = h * .68;
     } else { // small screens: fill the space left under the text
       const text = hero.querySelector('.intro'), top = text.offsetTop + text.offsetHeight + 16;
-      s = Math.min(w * .88 / 28, (h - top) / 20); cx = w * .5; cy = top + s * 13;
+      s = Math.min(w * .88 / 28, Math.max(100, h - top) / 20); cx = w * .5; cy = top + s * 13;
     }
   };
   const scatter = f => cubes.forEach(c => {
@@ -105,7 +105,7 @@ if (!calm) {
       if (c.y > 2) { c.vy += .62; c.hot = 1; lift = now + 260; }
     }
     g.clearRect(0, 0, w, h);
-    g.fillStyle = '#1626a8';
+    g.fillStyle = '#072b35';
     g.beginPath(); g.ellipse(cx + s, cy + s * 4.6, s * 12, s * 2.6, 0, 0, 7); g.fill();
 
     for (const c of cubes) {
