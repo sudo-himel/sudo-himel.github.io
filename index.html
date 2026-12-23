@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Himel Chandra Das</title>
+<meta name="claude:search" content="Personal portfolio website of Himel Chandra Das, a Salesforce developer in Dhaka. Visitors play with an animated 3D cloud of blocks, try small working demos of three AppExchange apps, and find experience, skills and contact details. Cobalt blue, pink and yellow. Also: developer portfolio, personal site, resume page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Himel Chandra Das is a Salesforce developer in Dhaka, Bangladesh, building AppExchange apps, integrations and automation with Apex and Lightning Web Components.">
+<meta name="theme-color" content="#1f35e0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Himel Chandra Das, Salesforce developer">
+<meta property="og:description" content="AppExchange apps, integrations and automation, built with Apex and Lightning Web Components.">
+<meta property="og:image" content="https://sudo-himel.github.io/images/preview.png">
+<meta property="og:url" content="https://sudo-himel.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#apps">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">Himel Das</a>
+  <nav aria-label="Main">
+    <a href="#apps">Apps</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a class="pill" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <canvas id="cloud" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1 id="name" aria-label="Himel Chandra Das"><span>Himel</span><span>Chandra</span><span>Das</span></h1>
+    <p>Salesforce developer in Dhaka, Bangladesh. I have spent 2+ years building AppExchange apps, integrations and automation with Apex and Lightning Web Components.</p>
+    <div class="row">
+      <a class="btn yellow" href="#apps">Try my apps</a>
+      <a class="btn line" href="https://linkedin.com/in/himel-chandra-das">LinkedIn</a>
+    </div>
+  </div>
+  <button class="scatter" id="scatter" type="button">Scatter the data</button>
+</section>
+
+<div class="stack" id="apps">
+  <section class="app white" aria-labelledby="a1">
+    <div class="wrap">
+      <div class="text">
+        <p class="status">Published on Salesforce AppExchange</p>
+        <h2 id="a1">Smart Lookup Data Loader</h2>
+        <p>Imports a CSV into any Salesforce object and finds the related records for you. Your file says “Meghna Traders”; the app works out which Account that is and links it.</p>
+        <ul>
+          <li>Bulk upsert on any object</li>
+          <li>Configurable field mapping</li>
+          <li>Clear handling of rows that fail</li>
+        </ul>
+        <a class="btn ink" href="https://appexchange.salesforce.com/appxListingDetail?listingId=f020d7cb-6467-4dcc-adda-c1ce6c620257">View on AppExchange</a>
+      </div>
+      <div class="demo" id="loader">
+        <div class="bar"><b>contacts.csv</b><button type="button" id="run">Run import</button></div>
+        <div class="rows" id="rows"></div>
+        <p class="result" id="result" role="status">3 rows upserted, 1 needs attention</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="app pink" aria-labelledby="a2">
+    <div class="wrap">
+      <div class="text">
+        <p class="status">Published on Salesforce AppExchange</p>
+        <h2 id="a2">Google Form Auto Sync</h2>
+        <p>Connects custom Google Forms straight to Salesforce, so every submission is stored as a record in real time. Send the form and watch it arrive.</p>
+        <ul>
+          <li>Choose the object, map the fields</li>
+          <li>Secure connection through OAuth</li>
+          <li>Nothing to copy across by hand</li>
+        </ul>
+      </div>
+      <div class="demo two">
+        <form id="gform" autocomplete="off">
+          <b>Workshop sign-up</b>
+          <label for="fname">Your name</label>
+          <input id="fname" maxlength="28" value="Tom Ellis" required>
+          <label for="ftopic">Interested in</label>
+          <select id="ftopic"><option>Data migration</option><option>Automation</option><option>Reporting</option></select>
+          <button type="submit">Submit form</button>
+        </form>
+        <div class="sf">
+          <b>Leads in Salesforce</b>
+          <div id="leads" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app yellow" aria-labelledby="a3">
+    <div class="wrap">
+      <div class="text">
+        <p class="status">Published on Salesforce AppExchange</p>
+        <h2 id="a3">Smart Survey &amp; Forms</h2>
+        <p>A fully native form builder for any Salesforce object. Forms are published through Experience Cloud, change as people answer, and save directly to your records.</p>
+        <ul>
+          <li>Conditional logic and dynamic fields</li>
+          <li>One form can fill several objects</li>
+          <li>No external dependencies</li>
+        </ul>
+      </div>
+      <div class="demo two">
+        <div class="survey">
+          <b id="q1">How was the training?</b>
+          <div class="opts" id="rate" role="group" aria-labelledby="q1"></div>
+          <b id="q2" aria-live="polite"></b>
+          <div class="opts" id="follow" role="group" aria-labelledby="q2"></div>
+        </div>
+        <div class="sf">
+          <b>Saved to Salesforce</b>
+          <dl id="saved"></dl>
+        </div>
+      </div>
+      <p class="note">The three demos are simplified illustrations with sample data.</p>
+    </div>
+  </section>
+</div>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Building at Twinforce Solutions since 2024</h2>
+      <p>Salesforce developer, September 2024 to present. Full-cycle Salesforce work, from gathering requirements to deployment.</p>
+    </div>
+    <div class="jobs">
+      <article><h3>Product</h3><p>Design native AppExchange architecture with custom objects, Apex services, LWC interfaces and platform events. Handle packaging, reusable UI and setup screens that admins can follow.</p></article>
+      <article><h3>Integration</h3><p>Connect Salesforce to external platforms using REST APIs, Named Credentials and asynchronous processing, with secure data access throughout.</p></article>
+      <article><h3>Automation</h3><p>Replace manual work with Batch Apex, Platform Events and scheduled jobs. Send transactional and automated email through Marketing Cloud journeys tied to Salesforce data.</p></article>
+      <article><h3>AI and chatbots</h3><p>Bring an organisation’s knowledge into one place with AI-driven chatbots that work with Microsoft Teams, SharePoint and HubSpot.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <h2>What I work with</h2>
+    <div id="wall"></div>
+    <div class="edu">
+      <h3>Education</h3>
+      <p><b>B.Sc. in Computer Science and Engineering</b>Green University of Bangladesh</p>
+      <p><b>HSC in Science</b>Govt. Science College</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Have a Salesforce project in mind?</h2>
+    <p>Email is the best way to reach me.</p>
+    <a class="mail" href="mailto:himeldasop@gmail.com">himeldasop<wbr>@gmail.com</a>
+    <div class="row">
+      <button class="btn yellow" id="copy" type="button">Copy email address</button>
+      <a class="btn line" href="https://linkedin.com/in/himel-chandra-das">LinkedIn</a>
+    </div>
+    <div class="end"><span>Himel Chandra Das</span><span>Dhaka, Bangladesh</span><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
